@@ -1,0 +1,580 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Nigina &amp; Jahongir — Nikoh to'yi taklifnomasi</title>
+<meta name="description" content="Nigina va Jahongirning nikoh to'yiga taklifnoma. 6 sentyabr, yakshanba, soat 18:00. Chirchiq shahri, O'zbegim to'yxonasi.">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Cinzel:wght@400;500;600&family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+
+<style>
+  :root{
+    --bg-deep:#120b06;
+    --bg-card:#1f150c;
+    --bg-card-2:#271a0e;
+    --gold-bright:#f3cd82;
+    --gold-mid:#c99a52;
+    --gold-dark:#7c5a29;
+    --cream:#f2e6cc;
+    --muted:#b9a583;
+    --hairline:rgba(211,170,102,0.28);
+  }
+
+  *{box-sizing:border-box; margin:0; padding:0;}
+
+  html{scroll-behavior:smooth;}
+
+  body{
+    background:var(--bg-deep);
+    color:var(--cream);
+    font-family:'EB Garamond', serif;
+    overflow-x:hidden;
+    -webkit-font-smoothing:antialiased;
+  }
+
+  /* ---------- desktop ambient backdrop ---------- */
+  body::after{
+    content:"";
+    position:fixed;
+    inset:0;
+    background:url('poster.jpg') center/cover no-repeat;
+    filter:blur(60px) brightness(0.32) saturate(1.15);
+    transform:scale(1.15);
+    z-index:0;
+  }
+
+  .page{
+    position:relative;
+    z-index:1;
+    background:var(--bg-deep);
+    max-width:520px;
+    margin:0 auto;
+  }
+
+  @media (min-width:760px){
+    body{
+      display:flex;
+      justify-content:center;
+    }
+    .page{
+      box-shadow:0 0 0 1px var(--hairline), 0 50px 140px rgba(0,0,0,0.65);
+      min-height:100vh;
+    }
+    .hero{
+      height:100vh;
+    }
+  }
+
+  ::selection{background:var(--gold-dark); color:var(--cream);}
+
+  a{color:inherit;}
+
+  /* ---------- background texture ---------- */
+  body::before{
+    content:"";
+    position:fixed;
+    inset:0;
+    background:
+      radial-gradient(ellipse at 50% 0%, rgba(120,86,36,0.16), transparent 55%),
+      radial-gradient(ellipse at 50% 100%, rgba(120,86,36,0.14), transparent 55%);
+    pointer-events:none;
+    z-index:0;
+  }
+
+  /* ---------- HERO ---------- */
+  .hero{
+    position:relative;
+    height:100svh;
+    width:100%;
+    overflow:hidden;
+    display:flex;
+    align-items:flex-end;
+    justify-content:center;
+  }
+
+  .hero video{
+    position:absolute;
+    inset:0;
+    width:100%;
+    height:100%;
+    object-fit:cover;
+  }
+
+  .hero::after{
+    content:"";
+    position:absolute;
+    inset:0;
+    background:linear-gradient(180deg, rgba(10,6,3,0.05) 0%, rgba(10,6,3,0.05) 60%, rgba(10,6,3,0.85) 100%);
+    pointer-events:none;
+  }
+
+  .scroll-cue{
+    position:relative;
+    z-index:2;
+    margin-bottom:34px;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    gap:8px;
+    color:var(--gold-bright);
+    opacity:0.85;
+    animation:floaty 2.6s ease-in-out infinite;
+  }
+
+  .scroll-cue span{
+    font-family:'Cinzel', serif;
+    font-size:10px;
+    letter-spacing:0.35em;
+    text-transform:uppercase;
+  }
+
+  .scroll-cue svg{width:16px; height:16px;}
+
+  @keyframes floaty{
+    0%,100%{transform:translateY(0);}
+    50%{transform:translateY(8px);}
+  }
+
+  .sound-toggle{
+    position:absolute;
+    top:max(20px, env(safe-area-inset-top));
+    right:20px;
+    z-index:3;
+    width:42px;
+    height:42px;
+    border-radius:50%;
+    border:1px solid var(--hairline);
+    background:rgba(18,11,6,0.55);
+    backdrop-filter:blur(6px);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    color:var(--gold-bright);
+    cursor:pointer;
+    transition:background 0.25s ease, border-color 0.25s ease;
+  }
+  .sound-toggle:hover{background:rgba(18,11,6,0.8); border-color:var(--gold-mid);}
+  .sound-toggle svg{width:19px; height:19px;}
+  .sound-toggle .icon-off{display:block;}
+  .sound-toggle .icon-on{display:none;}
+  .sound-toggle.unmuted .icon-off{display:none;}
+  .sound-toggle.unmuted .icon-on{display:block;}
+
+  /* ---------- ORNAMENT DIVIDER ---------- */
+  .ornament{
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:14px;
+    margin:0 auto 28px;
+    width:min(320px, 70%);
+    color:var(--gold-mid);
+  }
+  .ornament .line{flex:1; height:1px; background:linear-gradient(90deg, transparent, var(--hairline));}
+  .ornament .line.right{background:linear-gradient(90deg, var(--hairline), transparent);}
+  .ornament svg{width:18px; height:18px; flex-shrink:0;}
+
+  /* ---------- SECTIONS ---------- */
+  section{
+    position:relative;
+    z-index:1;
+    padding:72px 24px;
+  }
+
+  .intro{padding-bottom:36px;}
+  .details{padding-top:36px;}
+
+  .eyebrow{
+    font-family:'Cinzel', serif;
+    font-size:12px;
+    letter-spacing:0.42em;
+    text-transform:uppercase;
+    color:var(--gold-mid);
+    text-align:center;
+    margin-bottom:22px;
+  }
+
+  /* ---------- INTRO ---------- */
+  .intro{text-align:center; max-width:640px; margin:0 auto;}
+
+  .names{
+    font-family:'Great Vibes', cursive;
+    font-size:clamp(48px, 12vw, 88px);
+    line-height:1.15;
+    color:var(--gold-bright);
+    text-shadow:0 0 28px rgba(243,205,130,0.28);
+  }
+
+  .names .amp{
+    display:block;
+    font-size:0.5em;
+    color:var(--gold-mid);
+    margin:2px 0;
+  }
+
+  .intro p{
+    margin-top:26px;
+    font-size:19px;
+    line-height:1.8;
+    color:var(--muted);
+    font-style:italic;
+  }
+
+  /* ---------- DATE / DETAILS ---------- */
+  .details{
+    max-width:720px;
+    margin:0 auto;
+  }
+
+  .stat-grid{
+    display:grid;
+    grid-template-columns:repeat(3, 1fr);
+    gap:1px;
+    background:var(--hairline);
+    border:1px solid var(--hairline);
+    border-radius:2px;
+    overflow:hidden;
+    margin-bottom:56px;
+  }
+
+  .stat{
+    background:var(--bg-card);
+    padding:32px 12px;
+    text-align:center;
+  }
+
+  .stat .label{
+    font-family:'Cinzel', serif;
+    font-size:10px;
+    letter-spacing:0.28em;
+    text-transform:uppercase;
+    color:var(--gold-mid);
+    margin-bottom:12px;
+  }
+
+  .stat .value{
+    font-family:'Cinzel', serif;
+    font-size:clamp(22px, 5vw, 34px);
+    color:var(--gold-bright);
+    font-weight:500;
+  }
+
+  /* countdown */
+  .countdown-wrap{text-align:center; margin-bottom:8px;}
+  .countdown-title{
+    font-family:'Cinzel', serif;
+    font-size:11px;
+    letter-spacing:0.3em;
+    text-transform:uppercase;
+    color:var(--muted);
+    margin-bottom:20px;
+  }
+  .countdown{
+    display:flex;
+    justify-content:center;
+    gap:clamp(10px, 4vw, 28px);
+  }
+  .countdown .unit{text-align:center; min-width:56px;}
+  .countdown .num{
+    font-family:'Cinzel', serif;
+    font-size:clamp(26px, 6vw, 40px);
+    color:var(--gold-bright);
+    font-variant-numeric:tabular-nums;
+  }
+  .countdown .unit-label{
+    font-size:10px;
+    letter-spacing:0.2em;
+    text-transform:uppercase;
+    color:var(--muted);
+    margin-top:6px;
+  }
+
+  /* ---------- VENUE ---------- */
+  .venue-card{
+    max-width:640px;
+    margin:0 auto;
+    border:1px solid var(--hairline);
+    background:var(--bg-card);
+    border-radius:3px;
+    overflow:hidden;
+  }
+
+  .venue-text{
+    padding:40px 32px;
+    text-align:center;
+  }
+
+  .venue-text .venue-name{
+    font-family:'Great Vibes', cursive;
+    font-size:34px;
+    color:var(--gold-bright);
+    margin-bottom:6px;
+  }
+
+  .venue-text .venue-city{
+    font-size:17px;
+    color:var(--muted);
+    letter-spacing:0.02em;
+  }
+
+  .map-frame{
+    width:100%;
+    height:300px;
+    border:0;
+    display:block;
+    filter:grayscale(0.15) sepia(0.25) saturate(1.1);
+  }
+
+  .venue-actions{
+    display:flex;
+    gap:1px;
+    background:var(--hairline);
+    border-top:1px solid var(--hairline);
+  }
+
+  .btn-ghost{
+    flex:1;
+    padding:18px 16px;
+    background:var(--bg-card);
+    text-align:center;
+    text-decoration:none;
+    font-family:'Cinzel', serif;
+    font-size:11px;
+    letter-spacing:0.18em;
+    text-transform:uppercase;
+    color:var(--gold-bright);
+    transition:background 0.25s ease, color 0.25s ease;
+    cursor:pointer;
+    border:0;
+  }
+
+  .btn-ghost:hover{background:var(--bg-card-2); color:#fff;}
+
+  /* ---------- CLOSING ---------- */
+  .closing{
+    text-align:center;
+    padding-top:60px;
+    padding-bottom:120px;
+  }
+
+  .heart-signature{
+    width:96px;
+    height:auto;
+    margin:0 auto 28px;
+    color:var(--gold-mid);
+    opacity:0;
+    transform:translateY(14px);
+    transition:opacity 1s ease, transform 1s ease;
+  }
+
+  .heart-signature.in-view{opacity:1; transform:translateY(0);}
+
+  .closing .msg{
+    font-family:'Great Vibes', cursive;
+    font-size:40px;
+    color:var(--gold-bright);
+  }
+
+  .closing .sign{
+    margin-top:18px;
+    font-size:15px;
+    color:var(--muted);
+    letter-spacing:0.04em;
+  }
+
+  footer{
+    text-align:center;
+    padding:28px 24px 40px;
+    font-size:11px;
+    letter-spacing:0.12em;
+    color:var(--gold-dark);
+    text-transform:uppercase;
+  }
+
+  @media (max-width:420px){
+    .stat-grid{grid-template-columns:1fr;}
+    .venue-actions{flex-direction:column;}
+  }
+
+  @media (prefers-reduced-motion:reduce){
+    .scroll-cue{animation:none;}
+    .heart-signature{transition:none;}
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+<!-- HERO -->
+<div class="hero">
+  <video id="heroVideo" autoplay muted loop playsinline preload="auto" poster="poster.jpg">
+    <source src="hero.mp4" type="video/mp4">
+  </video>
+  <button class="sound-toggle" id="soundToggle" aria-label="Ovozni yoqish">
+    <svg class="icon-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H3v6h3l5 4V5Z"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/></svg>
+    <svg class="icon-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H3v6h3l5 4V5Z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 6a9 9 0 0 1 0 12"/></svg>
+  </button>
+  <div class="scroll-cue">
+    <span>Pastga tushuring</span>
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M12 4v16M6 14l6 6 6-6"/></svg>
+  </div>
+</div>
+
+<!-- INTRO -->
+<section class="intro">
+  <div class="eyebrow">Nikoh to'yi taklifnomasi</div>
+  <div class="ornament">
+    <span class="line"></span>
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2"><circle cx="12" cy="12" r="3.2"/><path d="M12 2v5M12 17v5M2 12h5M17 12h5"/></svg>
+    <span class="line right"></span>
+  </div>
+  <h1 class="names">Nigina<span class="amp">&amp;</span>Jahongir</h1>
+  <p>Hurmatli mehmonimiz, sizni eng baxtli kunimizda biz bilan bo'lishingizni judayam xohlaymiz!</p>
+</section>
+
+<!-- DETAILS -->
+<section class="details">
+  <div class="stat-grid">
+    <div class="stat">
+      <div class="label">Sana</div>
+      <div class="value">6 Sentyabr</div>
+    </div>
+    <div class="stat">
+      <div class="label">Kun</div>
+      <div class="value">Yakshanba</div>
+    </div>
+    <div class="stat">
+      <div class="label">Vaqt</div>
+      <div class="value">18:00</div>
+    </div>
+  </div>
+
+  <div class="countdown-wrap">
+    <div class="countdown-title">To'yimizga qoldi</div>
+    <div class="countdown" id="countdown">
+      <div class="unit"><div class="num" id="cd-days">00</div><div class="unit-label">kun</div></div>
+      <div class="unit"><div class="num" id="cd-hours">00</div><div class="unit-label">soat</div></div>
+      <div class="unit"><div class="num" id="cd-mins">00</div><div class="unit-label">daqiqa</div></div>
+      <div class="unit"><div class="num" id="cd-secs">00</div><div class="unit-label">soniya</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- VENUE -->
+<section id="venue">
+  <div class="eyebrow">Manzil</div>
+  <div class="venue-card">
+    <div class="venue-text">
+      <div class="venue-name">"O'zbegim" to'yxonasi</div>
+      <div class="venue-city">Chirchiq shahri</div>
+    </div>
+    <iframe class="map-frame" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+      src="https://www.google.com/maps?q=O%27zbegim%20to%27yxonasi%20Chirchiq&output=embed">
+    </iframe>
+    <div class="venue-actions">
+      <a class="btn-ghost" id="mapLink" href="https://www.google.com/maps/search/?api=1&query=O%27zbegim+to%27yxonasi+Chirchiq" target="_blank" rel="noopener">Xaritada ochish</a>
+      <button class="btn-ghost" id="addCalendar">Kalendarga qo'shish</button>
+    </div>
+  </div>
+</section>
+
+<!-- CLOSING -->
+<section class="closing">
+  <svg class="heart-signature" id="heartSig" viewBox="0 0 96 88" fill="none" stroke="currentColor" stroke-width="1.1">
+    <path d="M48 82 C10 56 2 34 12 20 C20 8 38 8 48 24 C58 8 76 8 84 20 C94 34 86 56 48 82 Z" stroke-dasharray="4 3"/>
+    <circle cx="24" cy="26" r="1.4" fill="currentColor" stroke="none"/>
+    <circle cx="70" cy="30" r="1" fill="currentColor" stroke="none"/>
+    <circle cx="48" cy="14" r="1" fill="currentColor" stroke="none"/>
+    <circle cx="60" cy="50" r="1.2" fill="currentColor" stroke="none"/>
+    <circle cx="34" cy="52" r="0.9" fill="currentColor" stroke="none"/>
+  </svg>
+  <div class="msg">Sizni kutib qolamiz!</div>
+  <div class="sign">— Nigina &amp; Jahongir</div>
+</section>
+
+<footer>Nigina &amp; Jahongir · 6 Sentyabr</footer>
+
+</div><!-- /.page -->
+
+<script>
+  // Countdown to Sept 6, 2026, 18:00 Asia/Tashkent (UTC+5)
+  const target = new Date('2026-09-06T18:00:00+05:00').getTime();
+
+  function tick(){
+    const now = Date.now();
+    let diff = target - now;
+    if(diff < 0) diff = 0;
+
+    const d = Math.floor(diff / (1000*60*60*24));
+    const h = Math.floor((diff / (1000*60*60)) % 24);
+    const m = Math.floor((diff / (1000*60)) % 60);
+    const s = Math.floor((diff / 1000) % 60);
+
+    document.getElementById('cd-days').textContent = String(d).padStart(2,'0');
+    document.getElementById('cd-hours').textContent = String(h).padStart(2,'0');
+    document.getElementById('cd-mins').textContent = String(m).padStart(2,'0');
+    document.getElementById('cd-secs').textContent = String(s).padStart(2,'0');
+  }
+  tick();
+  setInterval(tick, 1000);
+
+  // Add to calendar (.ics)
+  document.getElementById('addCalendar').addEventListener('click', function(){
+    const icsContent = [
+      'BEGIN:VCALENDAR',
+      'VERSION:2.0',
+      'PRODID:-//Nigina Jahongir Wedding//UZ',
+      'BEGIN:VEVENT',
+      'UID:' + Date.now() + '@wedding',
+      'DTSTAMP:20260818T000000Z',
+      'DTSTART:20260906T130000Z',
+      'DTEND:20260906T170000Z',
+      'SUMMARY:Nigina & Jahongir - Nikoh to\'yi',
+      'DESCRIPTION:Hurmatli mehmonimiz\\, sizni eng baxtli kunimizda biz bilan bo\'lishingizni judayam xohlaymiz!',
+      'LOCATION:O\'zbegim to\'yxonasi\\, Chirchiq shahri',
+      'END:VEVENT',
+      'END:VCALENDAR'
+    ].join('\r\n');
+
+    const blob = new Blob([icsContent], {type:'text/calendar;charset=utf-8'});
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = 'Nigina-Jahongir-toyi.ics';
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    URL.revokeObjectURL(url);
+  });
+
+  // reveal heart signature on scroll
+  const heart = document.getElementById('heartSig');
+  const observer = new IntersectionObserver((entries)=>{
+    entries.forEach(entry=>{
+      if(entry.isIntersecting) entry.target.classList.add('in-view');
+    });
+  }, {threshold:0.4});
+  observer.observe(heart);
+
+  // ensure video plays on iOS after interaction
+  const v = document.getElementById('heroVideo');
+  document.addEventListener('touchstart', function once(){
+    v.play().catch(()=>{});
+    document.removeEventListener('touchstart', once);
+  }, {once:true});
+
+  // sound toggle
+  const soundBtn = document.getElementById('soundToggle');
+  soundBtn.addEventListener('click', function(){
+    v.muted = !v.muted;
+    if(!v.muted){ v.play().catch(()=>{}); }
+    soundBtn.classList.toggle('unmuted', !v.muted);
+    soundBtn.setAttribute('aria-label', v.muted ? 'Ovozni yoqish' : 'Ovozni o\'chirish');
+  });
+</script>
+
+</body>
+</html>
